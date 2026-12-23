@@ -151,7 +151,7 @@ Agentrix isn't just about making agents generate code. It's about making them re
 ---
 
 <p align="center">
-  <b>⚡ Craftr</b><br/>
+  <b>⚡ Agentrix</b><br/>
   <i>Autonomous AI Engineering</i><br/><br/>
   Build. Test. Review. Ship.
 </p>
