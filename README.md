@@ -1,4 +1,4 @@
-# ⚡ Craftr
+# ⚡ Agentrix
 
 ### Autonomous AI Engineering
 
@@ -11,13 +11,13 @@
   <img src="https://img.shields.io/badge/AI-Agents-purple?style=for-the-badge" />
 </p>
 
-**Craftr** is an open-source autonomous AI engineering system featuring an independent coding agent and an automated GitHub PR reviewer.
+**Agentrix** is an open-source autonomous AI engineering system featuring an independent coding agent and an automated GitHub PR reviewer.
 
 It doesn't just suggest code. It aims to understand repositories, implement changes, execute tests, investigate failures, and review incoming contributions.
 
 ---
 
-## ✨ What can Craftr do?
+## ✨ What can Agentrix do?
 
 <table>
 <tr>
@@ -50,7 +50,7 @@ It doesn't just suggest code. It aims to understand repositories, implement chan
 
 ```mermaid
 flowchart TD
-    A["⚡ Craftr"] --> B["Go CLI"]
+    A["⚡ Agentrix"] --> B["Go CLI"]
     A --> C["GitHub Actions"]
     B --> D["Python Agent Engine"]
     C --> D
@@ -82,27 +82,27 @@ flowchart TD
 
 ## 🚀 Getting Started
 
-> Craftr is currently under development. Installation and usage instructions will be published with the first working release.
+> Agentrix is currently under development. Installation and usage instructions will be published with the first working release.
 
 The intended CLI experience:
 
 ```bash
-# Initialize Craftr
-craftr init
+# Initialize Agentrix
+Agentrix init
 
 # Give the coding agent a task
-craftr run "Implement JWT authentication"
+Agentrix run "Implement JWT authentication"
 
 # Work on a GitHub issue
-craftr issue 42
+Agentrix issue 42
 
 # Review a pull request
-craftr review 128
+Agentrix review 128
 ```
 
 ## 🧠 Engineering Focus
 
-Craftr isn't just about making agents generate code. It's about making them reliable.
+Agentrix isn't just about making agents generate code. It's about making them reliable.
 
 - **Context Engineering** — Understand repositories and maintain useful context.
 - **Agent Orchestration** — Manage tools, tasks, execution and specialized agents.
