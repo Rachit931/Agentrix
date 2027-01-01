@@ -9,9 +9,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 load_dotenv()
-# ==========================================
 # 1. CONFIGURATION
-# ==========================================
 
 API_KEY = os.getenv("API_KEY")
 MODEL = "deepseek-v4.1-flash-1017"
@@ -22,9 +20,7 @@ MAX_OUTPUT_CHARS = 12000
 MAX_TOOL_CALLS = 30
 
 
-# ==========================================
 # 2. SYSTEM PROMPT
-# ==========================================
 
 system_prompt = f"""
 You are a local AI coding assistant with terminal access.
@@ -46,9 +42,7 @@ Never claim an operation succeeded if it failed.
 """
 
 
-# ==========================================
 # 3. TERMINAL TOOL DEFINITION
-# ==========================================
 
 terminal_schema = {
     "name": "run_terminal",
@@ -82,15 +76,21 @@ tools = [
 ]
 
 
-# ==========================================
 # 4. TERMINAL IMPLEMENTATION
-# ==========================================
 
 def run_terminal(command, workdir=None, timeout=None):
 
     system = platform.system()
 
     # Select the appropriate shell
+    
+    if system == "Linux": 
+        shell = shutil.which("bash")
+
+        if shell: 
+            args = [shell, "-c", command]
+        else:
+            args = None 
 
     if system == "Linux":
         shell = shutil.which("bash")
