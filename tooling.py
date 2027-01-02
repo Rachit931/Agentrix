@@ -83,14 +83,6 @@ def run_terminal(command, workdir=None, timeout=None):
     system = platform.system()
 
     # Select the appropriate shell
-    
-    if system == "Linux": 
-        shell = shutil.which("bash")
-
-        if shell: 
-            args = [shell, "-c", command]
-        else:
-            args = None 
 
     if system == "Linux":
         shell = shutil.which("bash")
@@ -139,7 +131,11 @@ def run_terminal(command, workdir=None, timeout=None):
     print(f"Working directory: {workdir or os.getcwd()}")
     print(f"Timeout: {timeout}s")
 
-    approval = input("\nExecute? [y/N]: ").strip().lower()
+    try:
+        approval = input("\nExecute? [y/N]: ").strip().lower()
+
+    except EOFError:
+        return {"error": "Execution rejected: no input available."}
 
     if approval not in ("y", "yes"):
         return {"error": "Execution rejected by user."}
@@ -183,7 +179,12 @@ def run_terminal(command, workdir=None, timeout=None):
         return {
             "error": f"Command timed out after {timeout} seconds.",
             "stdout": stdout[:MAX_OUTPUT_CHARS],
-            "stderr": stderr[:MAX_OUTPUT_CHARS]
+            "stderr": stderr[:MAX_OUTPUT_CHARS],
+            "exit_code": -1,
+            "output_truncated": (
+                len(stdout) > MAX_OUTPUT_CHARS
+                or len(stderr) > MAX_OUTPUT_CHARS
+            )
         }
 
     except Exception as e:
@@ -310,7 +311,7 @@ def chat(prompt, client):
 def main():
 
     if not API_KEY:
-        sys.exit("Set the OC_API_KEY environment variable.")
+        sys.exit("Set the API_KEY environment variable.")
 
     if len(sys.argv) < 2:
         sys.exit('Usage: uv run tooling.py "Your prompt"')
